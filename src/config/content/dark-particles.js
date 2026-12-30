@@ -12,8 +12,13 @@ export const content = {
   brand: { background: "#000000", text: "#ffffff", accent: "#ff9ec7", onAccent: "#121212" },
 
   hero: {
-    headline: { first: "Zoya Rasheed turns", middle: ["messy", "data into"], last: "calm software." },
-    text: "Backend developer and tutor. I build the APIs, databases and pipelines behind products people enjoy using.",
+    headline: { first: ["From messy", "data"], last: "to smooth orbit." },
+    text: "I build the systems that keep your product flying.",
+    roles: ["Full stack developer", "Freelancer", "Tutor"],
+    mission: {
+      text: "I take scattered pieces and build a working system.",
+      parts: ["API", "Database", "Auth", "Server"],
+    },
   },
 
   about: {

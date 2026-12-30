@@ -8,6 +8,7 @@ import { Tech } from "./sections/Tech";
 import { Faq } from "./sections/Faq";
 import { Contact } from "./sections/Contact";
 import "./styles/base.css";
+import "./styles/header.css";
 import "./styles/intro.css";
 import "./styles/work.css";
 import "./styles/experience-tech.css";

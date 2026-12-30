@@ -8,7 +8,7 @@
 #tech{height:420vh}
 #tech .stick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;padding:80px calc(var(--gut) + 1.8vw) 30px}
 #tech h2{margin-bottom:clamp(20px,4vh,48px)}
-#tech h3{font-size:clamp(30px,3.3vw,50px);letter-spacing:-.045em}
+#tech h3{font-size:clamp(30px,3.3vw,50px);letter-spacing:-.03em}
 .grp{padding:16px 0;border-top:1px solid rgba(255,255,255,.28);transition:opacity .4s}
 .grp p{font-size:clamp(18px,1.6vw,23px);line-height:1.35;max-width:26em;margin-top:8px;color:#e4e6ea}
 .js .grp{opacity:.52}.js .grp.on{opacity:1}

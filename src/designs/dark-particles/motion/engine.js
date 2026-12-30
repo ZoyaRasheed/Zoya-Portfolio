@@ -1,44 +1,33 @@
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
-import { $, $$, box, clamp, span, through } from "@/lib/dom";
+import { $, $$, box, clamp, screens, smooth, span, through } from "@/lib/dom";
 import { createStage } from "@/lib/stage";
+import { createHeader } from "./header";
 
 export function startMotion() {
   const root = document.documentElement;
-  const bar = $("#bar"), menu = $("#menu");
-
-  const setMenu = (open) => {
-    bar.classList.toggle("open", open);
-    menu.setAttribute("aria-expanded", open);
-    menu.textContent = open ? "Close" : "Menu";
-    $("#bar .in").style.flexWrap = open ? "wrap" : "";
-    $("#nav").style.width = open ? "100%" : "";
-  };
+  const zones = $$(".zone");
 
   const stage = createStage({
     duration: 1.8,
     offset: (id) => (id === "#about" ? innerHeight * 0.75 : id === "#contact" ? innerHeight : 0),
-    onNavigate: () => setMenu(false),
+    onNavigate: () => header.close(),
   });
   const { signal, still } = stage;
+  const header = createHeader({ signal, zones });
 
   root.classList.add("js");
   stage.onCleanup(() => root.classList.remove("js", "nogl"));
-
-  menu.addEventListener("click", () => setMenu(!bar.classList.contains("open")), { signal });
-  bar.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && bar.classList.contains("open")) { setMenu(false); menu.focus(); }
-  }, { signal });
 
   const textMotion = () => {
     if (still) return;
     gsap.from("h1 .l>span", { yPercent: 115, duration: 1.2, ease: "power4.out", stagger: 0.1, delay: 0.15 });
     gsap.from("#tick", { strokeDasharray: 80, strokeDashoffset: 80, duration: 0.6, delay: 1.2, ease: "power2.out" });
-    gsap.from("#hero .sub", { opacity: 0, y: 20, duration: 0.8, delay: 1 });
+    gsap.from("#hero .sub", { y: 20, duration: 0.8, delay: 1 });
     $$(".light h2,#experience h2,#tech h2,#contact h2").forEach((h) => {
       const s = new SplitText(h, { type: "chars", mask: "chars" });
-      s.masks.forEach((m) => { m.style.padding = ".1em .05em .2em"; m.style.margin = "-.1em -.05em -.2em"; });
+      s.masks.forEach((m) => { m.style.padding = ".1em .06em .3em"; m.style.margin = "-.1em -.06em -.3em"; });
       gsap.from(s.chars, { yPercent: 125, duration: 0.9, ease: "power4.out", stagger: 0.035, scrollTrigger: { trigger: h, start: "top 88%", toggleActions: "play none none reverse" } });
     });
     const w = new SplitText("#say", { type: "words" });
@@ -50,9 +39,9 @@ export function startMotion() {
     });
   };
 
-  const zones = $$(".zone"), jobs = $$(".job"), groups = $$(".grp"), navs = $$("#bar nav a");
-  const head = $("#head"), hole = $("#hole"), mess = $("#mess"), sub = $("#hero .sub");
-  let org = null;
+  const jobs = $$(".job"), groups = $$(".grp");
+  const head = $("#head"), hole = $("#hole"), mess = $("#mess"), porthole = $("#window"), fading = $$("#head .fade");
+  let org = null, dive = null;
   const measure = () => {
     head.style.transform = "";
     const h = box(head), c = box(hole);
@@ -64,13 +53,20 @@ export function startMotion() {
     };
   };
   const layout = () => {
-    const p = clamp(through("#hero") / 0.86), e = p * p * p;
-    const s = Math.pow(org.s, e * 0.4 + p * p * 0.6), move = Math.min(1, p * 1.8);
+    if (process.env.NODE_ENV === "development" && !hole.isConnected) return location.reload();
+    const target = clamp(screens("#hero") / 1.72);
+    dive = dive === null || still ? target : dive + (target - dive) * 0.14;
+    if (Math.abs(target - dive) < 0.0005) dive = target;
+    const p = dive, move = smooth(span(p, 0, 0.6));
+    const s = Math.pow(org.s, p * p * p * 0.4 + p * p * 0.6);
     head.style.transform = p > 0 ? `translate(${org.dx * move}px,${org.dy * move}px) scale(${s})` : "";
     head.style.visibility = p > 0.985 ? "hidden" : "";
-    mess.style.opacity = 1 - span(p, 0.35, 0.7);
-    sub.style.translate = `0 ${p * 260}px`;
-    sub.style.opacity = 1 - span(p, 0.08, 0.3);
+    mess.style.opacity = 1 - span(p, 0.55, 0.85);
+    porthole.style.fillOpacity = 1 - span(p, 0.3, 0.7);
+    fading.forEach((el, i) => {
+      const start = 0.3 - i * 0.055;
+      el.style.opacity = 1 - smooth(span(p, start, start + 0.22));
+    });
 
     const k = clamp((through("#experience") - 0.04) / 0.88) * (jobs.length - 1);
     jobs.forEach((j, i) => {
@@ -84,10 +80,7 @@ export function startMotion() {
     const t = through("#tech"), g = t < 0.34 ? 0 : t < 0.68 ? 1 : 2;
     groups.forEach((x, i) => x.classList.toggle("on", i === g));
 
-    let on = -1;
-    navs.forEach((a, i) => { if (box($(a.getAttribute("href"))).top < innerHeight * 0.45) on = i; });
-    navs.forEach((a, i) => (i === on ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")));
-    bar.classList.toggle("on-light", !zones.some((z) => { const b = box(z); return b.top < 38 && b.bottom > 38; }));
+    header.update();
   };
 
   measure();

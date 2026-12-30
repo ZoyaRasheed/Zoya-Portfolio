@@ -36,7 +36,7 @@ const colors = Object.fromEntries(Object.entries(content.colors).map(([k, v]) =>
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={fontClassName()} style={colors}>
-      <body>{children}</body>
+      <body suppressHydrationWarning>{children}</body>
     </html>
   );
 }

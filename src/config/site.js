@@ -11,8 +11,10 @@ export const site = {
     (vercelDomain ? `https://${vercelDomain}` : "http://localhost:3000"),
 
   name: "Zoya Rasheed",
+  logo: "zoya",
   email: "zoyaa4840@gmail.com",
   links,
+  handle: { label: "@zoyarasheed", href: links.github },
 
   nav: [
     { label: "About", href: "#about" },

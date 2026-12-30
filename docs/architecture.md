@@ -28,7 +28,11 @@ Each design has the same shape:
 | `styles/` | CSS, split by section |
 | `fonts/` | Font files and their setup |
 | `motion/engine.js` | Scroll and text animation (GSAP, Lenis) |
-| `motion/scene.js` | 3D scene (Three.js) |
+| `motion/scene.js` | 3D scene and particles (Three.js) |
+| `motion/server.js` | Server rack and tool logos in the hero |
+| `motion/satellite.js` | Space junk that builds into a satellite |
+| `motion/backdrop.js` | Hero stars and wavy dots |
+| `motion/header.js` | Navbar and mobile menu |
 
 ## How a page loads
 

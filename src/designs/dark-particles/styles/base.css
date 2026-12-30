@@ -1,8 +1,9 @@
 :root{--gut:clamp(18px,2vw,32px);--r:10px;--fast:250ms}
 *{box-sizing:border-box;min-width:0}
 html{overflow-x:clip}
-body{margin:0;color-scheme:light;background:var(--white);color:var(--ink);font:500 18px/1.5 var(--font-body),system-ui,sans-serif;letter-spacing:-.01em;overflow-x:clip}
-h1,h2,h3{font-weight:500;margin:0;letter-spacing:-.05em;line-height:.98}
+body{margin:0;color-scheme:light;background:var(--white);color:var(--ink);font:500 19px/1.5 var(--font-body),system-ui,sans-serif;letter-spacing:-.01em;overflow-x:clip}
+h1,h2,h3,summary,.mission p{font-family:var(--font-heading),Georgia,serif;font-weight:600;font-variation-settings:"SOFT" 60,"WONK" 1}
+h1,h2,h3{margin:0;letter-spacing:-.035em;line-height:1.02}
 h2{font-size:clamp(56px,9.4vw,152px)}
 p{margin:0;text-wrap:pretty}a{color:inherit}
 .dark{position:relative;color:var(--white);z-index:1}
