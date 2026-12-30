@@ -1,36 +1,68 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+<div align="center">
 
-## Getting Started
+# Zoya Rasheed
 
-First, run the development server:
+**Backend developer and tutor**
+
+My personal portfolio: a 3D, scroll-driven website built with Next.js, Three.js and GSAP.
+
+![Next.js](https://img.shields.io/badge/Next.js_16-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)
+![React](https://img.shields.io/badge/React_19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![Three.js](https://img.shields.io/badge/Three.js-000000?style=for-the-badge&logo=threedotjs&logoColor=white)
+![GSAP](https://img.shields.io/badge/GSAP-0AE448?style=for-the-badge&logo=gsap&logoColor=black)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+
+[LinkedIn](https://linkedin.com/in/zoya-rasheed-b09156266) · [GitHub](https://github.com/zoyarasheed) · [Email](mailto:zoyaa4840@gmail.com)
+
+<img src="docs/images/hero.png" alt="Portfolio hero: Zoya Rasheed turns messy data into calm software" width="100%">
+
+</div>
+
+## Features
+
+- **3D particles** that change shape as you scroll: braces, a database, an atom, containers and the letter Z
+- **Two complete designs**, switched with one line of config
+- **Config-driven content**: text, projects, jobs and colours live in one folder
+- **SEO ready**: metadata, structured data, sitemap, robots.txt and a share image
+- **Works for everyone**: mobile layout, reduced-motion support, and a fallback when 3D is not available
+
+## The second design
+
+<img src="docs/images/pink-balloons.png" alt="Pink design with 3D balloon letters that spell ZOYA" width="100%">
+
+## Getting started
+
+You need Node.js 20.9 or newer.
 
 ```bash
+npm install
+cp .env.example .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run build` | Build for production |
+| `npm start` | Run the production build |
+| `npm run lint` | Check the code |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Project structure
 
-## Learn More
+```
+├── docs/            Guides and images
+└── src/
+    ├── app/         Page, metadata, sitemap, icon, share image
+    ├── components/  Components used by both designs
+    ├── config/      Text, colours, links and SEO
+    ├── designs/     The two designs, one folder each
+    └── lib/         Shared helpers
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Documentation
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [Architecture](docs/architecture.md)
+- [Changing the content](docs/content-guide.md)
+- [Deployment](docs/deployment.md)

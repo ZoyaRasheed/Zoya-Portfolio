@@ -1,0 +1,18 @@
+#work .pin{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center}
+#track{display:flex;align-items:center;gap:4vw;padding:0 var(--gut);will-change:transform}
+#track>header{flex:none;width:min(78vw,900px)}
+#track>header p{margin-top:28px;max-width:32em;font-size:19px}
+.card{flex:none;width:min(74vw,1040px);height:min(70vh,640px);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);border-radius:44px;overflow:hidden;background:var(--pink);color:var(--burg)}
+.card .art{background:var(--lime);overflow:hidden;display:grid}
+.card:nth-child(odd) .art{background:var(--burg);box-shadow:inset 0 0 0 10px var(--pink);border-radius:44px}
+.card svg{width:100%;height:100%;display:block}
+.card .txt{padding:clamp(22px,2.6vw,40px);display:flex;flex-direction:column;gap:16px}
+.card h3{font-size:clamp(38px,4.4vw,72px)}
+.card .acts{margin-top:auto}
+.card small{font-size:15px;font-weight:600}
+@media(max-width:760px){#work .pin{position:static;height:auto;overflow:visible;display:block}#track{flex-direction:column;gap:24px;align-items:stretch;padding-top:12vh}#track>header{width:auto;margin-bottom:24px}.card{position:sticky;top:20px;width:auto;height:auto;min-height:72vh;grid-template-columns:1fr;grid-template-rows:27vh auto;border-radius:32px}}
+.gap.wipe{height:95vh}
+.steam{animation:st 2.4s ease-in-out infinite alternate}@keyframes st{to{transform:translateY(-22px)}}
+.wave rect{transform-box:fill-box;transform-origin:center;animation:wv .9s ease-in-out infinite alternate}@keyframes wv{from{transform:scaleY(.35)}}
+.spin{transform-box:fill-box;transform-origin:center;animation:sp 14s linear infinite}@keyframes sp{to{transform:rotate(1turn)}}
+.hop{animation:hp .8s cubic-bezier(.4,0,.6,1) infinite alternate}@keyframes hp{to{transform:translateY(-46px)}}

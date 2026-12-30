@@ -1,0 +1,18 @@
+#faq{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px 4vw}
+#faq h2{font-size:clamp(48px,6.4vw,104px)}
+details{border-top:1px solid #c9cbd0}details:last-child{border-bottom:1px solid #c9cbd0}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:24px 0;font-size:clamp(23px,2.3vw,34px);line-height:1.15;letter-spacing:-.04em}
+summary::-webkit-details-marker{display:none}
+summary svg{flex:none;width:36px;height:36px;padding:9px;border-radius:50%;background:var(--mist);transition:transform var(--fast),background var(--fast)}
+summary:hover svg,details[open] svg{background:var(--pink)}details[open] svg{transform:rotate(45deg)}
+details p{padding:0 60px 28px 0;font-size:20px;line-height:1.45;max-width:36em}
+#contact{height:210vh}
+#contact .stick{display:flex;flex-direction:column;justify-content:space-between;padding:90px calc(var(--gut) + 1.8vw) 28px}
+#contact h2{font-size:clamp(64px,12.6vw,210px);line-height:.88}
+#contact .bt{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:20px 40px}
+#contact .bt p{max-width:22em;font-size:clamp(19px,1.6vw,24px);line-height:1.35;margin-bottom:16px}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.btn{min-height:54px;display:inline-flex;align-items:center;padding:0 22px;border:0;border-radius:var(--r);background:var(--pink);color:var(--ink);font:inherit;font-size:19px;text-decoration:none;cursor:pointer;transition:background var(--fast),transform var(--fast)}
+.btn:hover{background:var(--white)}.btn:active{transform:scale(.97)}.btn.w{background:#242830;color:var(--white)}.btn.w:hover{background:#3a404b}
+#contact .ls{display:flex;gap:0 26px;font-size:20px}
+@media(max-width:820px){#faq{grid-template-columns:1fr}#contact .bt{grid-template-columns:1fr}details p{padding-right:0}}
